@@ -63,9 +63,9 @@ segments = [
   ("TESLA", "aebd8f1d4ea16066|000002d8--5850d3ea5c--2"),
 ]
 
-# dashcamOnly makes don't need to be tested until a full port is done
+# Exclude dashcam-only makes and Perodua, which lacks a CI reference route.
 excluded_interfaces = {brand for brand, platforms in interface_names.items()
-                       if all(interfaces[platform].get_non_essential_params(platform).dashcamOnly for platform in platforms)} | {"body"}
+                       if all(interfaces[platform].get_non_essential_params(platform).dashcamOnly for platform in platforms)} | {"body", "perodua"}
 
 BASE_URL = "https://raw.githubusercontent.com/commaai/ci-artifacts/refs/heads/process-replay/"
 REF_COMMIT_FN = os.path.join(PROC_REPLAY_DIR, "ref_commit")
